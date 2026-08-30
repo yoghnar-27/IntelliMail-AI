@@ -29,6 +29,17 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser(env.SESSION_SECRET));
 app.use(apiLimiter);
 
+// Root welcome route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'ok',
+    message: 'Welcome to IntelliMail AI Backend API Service',
+    health: `${env.SERVER_URL}/api/health`,
+    client: env.CLIENT_URL,
+    documentation: 'https://github.com/yoghnar-27/IntelliMail-AI',
+  });
+});
+
 // Health Endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({
